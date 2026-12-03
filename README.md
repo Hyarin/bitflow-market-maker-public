@@ -184,6 +184,8 @@ node dist/index.js --pool stx
 
 `EXECUTION_MODE=dry_run` (default) logs the plan and does not sign. Set `live` in the pair env file to broadcast.
 
+**First dry-run tick on a fresh clone.** With no wallet balance a tick ends with `DECISION=rebalance ... initial deploy` and `dry_run: plan logged, no transactions sent`. That is the pass result. If it ends with `GUARDRAIL stale_tip tip_lag=1 > max=0 -> hold` instead, the BFF was one block behind the chain at that moment: no plan was printed, nothing is wrong, run the same command again (see Safety).
+
 **Stopping:** `Ctrl+C` shuts down cleanly. `Ctrl+Z` is converted to a clean shutdown (a suspended bot would freeze mid-tick and keep the metrics port bound). A parent-death watchdog also exits if the process is orphaned.
 
 ### Manual CLI (live only)
@@ -202,6 +204,7 @@ The bot holds (takes no action) when any of these fire:
 
 - **Kill switch** — `KILL_SWITCH=true`, or a `KILL_SWITCH_FILE` that exists (`touch` to halt, delete to resume).
 - **Pool inactive** — the BFF reports the pool paused/disabled.
+- **Stale tip** — the BFF's quote engine trails the chain by more than `BFF_MAX_TIP_LAG` blocks (default 0). This clears by itself, often within one block, so the next tick usually goes through. A single `npm run tick` that logs `GUARDRAIL stale_tip ... -> hold` has not failed and has not shown you a plan: run it again. Leave `BFF_MAX_TIP_LAG=0` for live trading.
 - **Feed unavailable** — the CoinGecko reference read fails.
 - **Strategy halt** — broken market or a stale feed past `REFERENCE_FEED_HALT_MS`.
 - **API circuit breaker** — `MAX_CONSECUTIVE_API_ERRORS` consecutive data failures (optionally withdraws via `BREAKER_WITHDRAW_ALL`).

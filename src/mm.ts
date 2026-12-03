@@ -342,7 +342,7 @@ export const runTick = async (): Promise<TickResult> => {
     logWarn(
       holdReason === 'pool_inactive'
         ? `[${TAG}] GUARDRAIL pool_inactive pool="${snapshot.poolId}" -> hold (not trading)`
-        : `[${TAG}] GUARDRAIL stale_tip ${tip.reason} -> hold (quotes trail the chain)`,
+        : `[${TAG}] GUARDRAIL stale_tip ${tip.reason} -> hold (quotes trail the chain; usually clears within a block, so the next tick or a re-run of \`npm run tick\` should go through)`,
     );
     const durationSeconds = Number(((Date.now() - startMs) / 1000).toFixed(2));
     logInfo(`[${TAG}] tick_end id=${tickId} decision="hold" duration="${durationSeconds}s"`);
