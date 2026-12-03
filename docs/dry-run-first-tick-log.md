@@ -5,7 +5,7 @@ On a fresh clone, `npm run tick -- --pool stx` sometimes ends with:
 
 `GUARDRAIL stale_tip tip_lag=1 > max=0 -> hold (quotes trail the chain)` and `decision="hold"`
 
-No plan is printed, so a first-time user (or agent) cannot tell whether setup is broken. Neither README nor AGENTS.md lists `stale_tip` among the conditions that hold the bot (the Safety list omits it), and the default `BFF_MAX_TIP_LAG=0` makes a one-block lag enough to trigger it. I hit it 2 times out of 5 ticks; the next run went through.
+No plan is printed, so a first-time user (or agent) cannot tell whether setup is broken. Neither README nor AGENTS.md lists `stale_tip` among the conditions that hold the bot (the Safety list omits it), and the default `BFF_MAX_TIP_LAG=0` makes a one-block lag enough to trigger it. I hit it on 2 of 3 stx ticks (sbtc ticked clean); the other stx run went through.
 
 ## Fix
 - `src/mm.ts`: the stale_tip warning now says it usually clears within a block and that re-running the tick should work.
